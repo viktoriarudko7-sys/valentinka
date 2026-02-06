@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gothic Valentine for My Queen 🐈‍⬛🖤</title>
+    <style>
+        :root {
+            --primary-red: #9b111e;
+            --gothic-black: #1a1a1a;
+            --soft-pink: #ffb7c5;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--gothic-black);
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background-image: radial-gradient(circle at 2px 2px, var(--primary-red) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-red);
+            box-shadow: 0 0 40px rgba(155, 17, 30, 0.6);
+            z-index: 10;
+            max-width: 500px;
+        }
+
+        h1 {
+            color: var(--soft-pink);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: 2px solid var(--primary-red);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        #yesBtn {
+            background-color: var(--primary-red);
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        #noBtn {
+            background-color: transparent;
+            color: var(--primary-red);
+            z-index: 100;
+        }
+
+        .cat {
+            position: fixed;
+            bottom: 20px;
+            font-size: 60px;
+            animation: dance 0.8s infinite alternate ease-in-out;
+            z-index: 1;
+        }
+        .cat-left { left: 40px; }
+        .cat-right { right: 40px; animation-delay: 0.4s; }
+
+        @keyframes dance {
+            from { transform: translateY(0) rotate(-15deg); }
+            to { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .falling-photo {
+            position: fixed;
+            top: -200px;
+            width: 160px;
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            /* Форма сердечка */
+            clip-path: path('M80 155c-30-30-80-60-80-110 0-30 25-55 55-55 18 0 25 8 30 15 5-7 12-15 30-15 30 0 55 25 55 55 0 50-50 80-80 110z');
+            border: 4px solid var(--primary-red);
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(125vh) rotate(360deg); }
+        }
+
+        .symbol-bg {
+            position: absolute;
+            color: rgba(155, 17, 30, 0.4);
+            pointer-events: none;
+            animation: float Up 5s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="music.mp3"></audio>
+
+    <div class="cat cat-left">🐈‍⬛</div>
+    <div class="cat cat-right">🐈‍⬛</div>
+
+    <div class="container" id="mainCard">
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons-wrapper">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const music = document.getElementById('bgMusic');
+        
+        // Массив из 6 фото
+        const myPhotos = [
+            'photo1.jpg', 'photo2.jpg', 'photo3.jpg', 
+            'photo4.jpg', 'photo5.jpg', 'photo6.jpg'
+        ];
+
+        // Кнопка "No" убегает
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        function moveNoButton() {
+            if (noBtn.style.position !== 'absolute') {
+                noBtn.style.position = 'absolute';
+            }
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+
+        function celebrate() {
+            // Включаем музыку
+            music.play().catch(e => console.log("Нужно взаимодействие с сайтом для музыки"));
+
+            // Меняем контент
+            document.getElementById('mainCard').innerHTML = `
+                <h1 style="color: #ff4d6d; font-size: 2rem;">You made me happy, какушуля ❤️</h1>
+                <p style="color: var(--soft-pink); font-size: 1.4rem; font-style: italic;">
+                    (please, organize a date)
+                </p>
+                <div style="font-size: 60px; margin-top: 25px;">🐈‍⬛🔥🥀</div>
+            `;
+
+            // Запускаем дождь из фото и сердец
+            setInterval(createFallingPhoto, 500);
+            setInterval(() => createSymbol('❤️'), 200);
+            setInterval(() => createSymbol('🩸'), 1000);
+        }
+
+        function createFallingPhoto() {
+            const photo = document.createElement('div');
+            photo.classList.add('falling-photo');
+            const randomImg = myPhotos[Math.floor(Math.random() * myPhotos.length)];
+            photo.style.backgroundImage = `url(${randomImg})`;
+            photo.style.left = Math.random() * 90 + 'vw';
+            photo.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(photo);
+            setTimeout(() => photo.remove(), 6000);
+        }
+
+        function createSymbol(sym) {
+            const el = document.createElement('div');
+            el.classList.add('symbol-bg');
+            el.innerHTML = sym;
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.fontSize = Math.random() * 20 + 20 + 'px';
+            el.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+
+        // Фоновые летучие мыши для атмосферы
+        setInterval(() => createSymbol('🦇'), 1200);
+    </script>
+</body>
+</html>
